@@ -91,7 +91,7 @@ public class AnsibleTowerProjectRevisionFreestyle extends Builder {
 				listener.getLogger(), this.getTowerServer(), this.getTowerCredentialsId(),
 				this.project, this.revision,
 				this.verbose,
-				envVars
+				envVars, new Properties()
 		);
 		if(runResult) {
 			build.setResult(Result.SUCCESS);

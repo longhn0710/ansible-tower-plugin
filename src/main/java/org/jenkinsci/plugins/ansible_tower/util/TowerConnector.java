@@ -78,7 +78,7 @@ public class TowerConnector implements Serializable {
     public TowerConnector(String url, String username, String password) { this(url, username, password, null, false, false); }
 
     public TowerConnector(String url, String username, String password, String oauthToken, Boolean ignoredTrustAllCerts, Boolean debug) {
-        this(url, username, password, oauthToken, trustAllCerts, debug, API_BASE_PATH_LEGACY);
+        this(url, username, password, oauthToken, ignoredTrustAllCerts, debug, API_BASE_PATH_LEGACY);
     }
 
     public TowerConnector(String url, String username, String password, String oauthToken, Boolean ignoredTrustAllCerts, Boolean debug, String apiBasePath) {

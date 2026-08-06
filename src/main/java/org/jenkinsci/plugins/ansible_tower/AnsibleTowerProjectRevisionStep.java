@@ -168,7 +168,7 @@ public class AnsibleTowerProjectRevisionStep extends AbstractStepImpl {
                         listener.getLogger(), step.getTowerServer(), step.getTowerCredentialsId(),
                         project, revision,
                         verbose,
-                        envVars
+                        envVars, map
                 );
             } catch(RuntimeException failure) {
                 throw new AbortException(TowerLogger.reportUnexpected(

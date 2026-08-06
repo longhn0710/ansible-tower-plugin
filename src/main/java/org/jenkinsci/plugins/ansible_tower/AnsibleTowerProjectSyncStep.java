@@ -193,7 +193,7 @@ public class AnsibleTowerProjectSyncStep extends AbstractStepImpl {
             try {
                 runResult = runner.projectSync(
                         listener.getLogger(), step.getTowerServer(), step.getTowerCredentialsId(), project, verbose,
-                        importTowerLogs, removeColor, envVars, async
+                        importTowerLogs, removeColor, envVars, map, async
                 );
             } catch(RuntimeException failure) {
                 throw new AbortException(TowerLogger.reportUnexpected(
