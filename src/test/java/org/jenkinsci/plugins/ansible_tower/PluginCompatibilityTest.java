@@ -47,7 +47,7 @@ public class PluginCompatibilityTest {
     }
 
     @Test
-    public void pipelineStepsRetainDataBoundValues() {
+    public void pipelineStepsRetainDataBoundValues(JenkinsRule jenkinsRule) {
         AnsibleTowerStep job = new AnsibleTowerStep("tower", "credential", "template", "check");
         job.setExtraVars("{\"key\":\"value\"}");
         job.setTowerLogLevel("full");
@@ -74,7 +74,7 @@ public class PluginCompatibilityTest {
     }
 
     @Test
-    public void runnerWritesMilestoneAndPreservesFailureForPipelineBoundary() {
+    public void runnerWritesMilestoneAndPreservesFailureForPipelineBoundary(JenkinsRule jenkinsRule) {
         AnsibleTowerGlobalConfig.get().setTowerInstallation(List.of());
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         AnsibleTowerRunner runner = new AnsibleTowerRunner();
