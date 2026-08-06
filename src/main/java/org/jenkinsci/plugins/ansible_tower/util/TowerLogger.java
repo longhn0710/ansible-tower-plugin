@@ -102,7 +102,12 @@ public class TowerLogger implements Serializable {
                 uri.getPath(), uri.getQuery(), null);
             return sanitizeEndpoint(withoutUserInfo.toString());
         } catch(URISyntaxException invalidUrl) {
-            return sanitizeEndpoint(value.replaceFirst("(?<=//)[^/@]+@", "<redacted>@"));
+            int scheme = value.indexOf("//");
+            int at = value.indexOf('@', scheme + 2);
+            if(scheme >= 0 && at > scheme + 2) {
+                value = value.substring(0, scheme + 2) + "<redacted>@" + value.substring(at + 1);
+            }
+            return sanitizeEndpoint(value);
         }
     }
 
@@ -126,7 +131,7 @@ public class TowerLogger implements Serializable {
                     valueEnd++;
                 }
                 String name = line.substring(start, equals);
-                if(name.matches("(?i).*\\b(authorization|password|token|credential|extra_vars)\\b.*")
+                if(isSensitiveName(name)
                     || (start > 0 && (line.charAt(start - 1) == '?' || line.charAt(start - 1) == '&'))) {
                     sanitized.append(name).append("=<redacted>");
                 } else {
@@ -136,6 +141,13 @@ public class TowerLogger implements Serializable {
             }
         }
         return sanitized.length() > 8192 ? sanitized.substring(0, 8192) : sanitized.toString();
+    }
+
+    private static boolean isSensitiveName(String name) {
+        String lower = name.toLowerCase(java.util.Locale.ROOT);
+        return lower.contains("authorization") || lower.contains("password")
+            || lower.contains("token") || lower.contains("credential")
+            || lower.contains("extra_vars");
     }
 
     public static void writeMessage(String message) {

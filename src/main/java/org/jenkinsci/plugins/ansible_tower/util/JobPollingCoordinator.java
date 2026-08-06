@@ -157,7 +157,8 @@ public final class JobPollingCoordinator {
     }
 
     private String importFinalLogs(int previousFailures) throws InterruptedException {
-        for(int attempt = 0; attempt < FINAL_LOG_RETRY_DELAYS_MS.length + 1; attempt++) {
+        final int maxAttempts = FINAL_LOG_RETRY_DELAYS_MS.length + 1;
+        for(int attempt = 0; attempt < maxAttempts; attempt++) {
             try {
                 printEvents(job.pollLogs());
                 if(previousFailures + attempt > 0) {

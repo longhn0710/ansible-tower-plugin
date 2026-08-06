@@ -1320,7 +1320,7 @@ public class TowerConnector implements Serializable {
                         if(this.getFullLogs) {
                             try {
                                 stdOut = eventObject.getJSONObject("event_data").getJSONObject("res").getString("msg");
-                                if ("".equals(stdOut)){
+                                if (stdOut.isEmpty()){
                                     stdOut = eventObject.getJSONObject("event_data").getJSONObject("res").getString("stdout");
                                 }
                             } catch (Exception e) {
