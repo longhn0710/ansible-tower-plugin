@@ -108,9 +108,34 @@ public class TowerLogger implements Serializable {
 
     public static String sanitizeMessage(String message) {
         if(message == null) { return "unknown error"; }
-        return message
-            .replaceAll("(?i)(authorization|password|token|credential|extra_vars)=[^,\\s]+", "$1=<redacted>")
-            .replaceAll("([?&][^=,\\s]+)=([^&,\\s]+)", "$1=<redacted>");
+        StringBuilder sanitized = new StringBuilder(Math.min(message.length(), 8192));
+        String[] lines = message.split("\\r?\\n", -1);
+        for(int i = 0; i < lines.length; i++) {
+            if(i > 0) { sanitized.append(' '); }
+            String line = lines[i];
+            int start = 0;
+            while(start < line.length()) {
+                int equals = line.indexOf('=', start);
+                if(equals < 0) {
+                    sanitized.append(line, start, line.length());
+                    break;
+                }
+                int valueEnd = equals + 1;
+                while(valueEnd < line.length() && line.charAt(valueEnd) != ','
+                    && line.charAt(valueEnd) != '&' && !Character.isWhitespace(line.charAt(valueEnd))) {
+                    valueEnd++;
+                }
+                String name = line.substring(start, equals);
+                if(name.matches("(?i).*\\b(authorization|password|token|credential|extra_vars)\\b.*")
+                    || (start > 0 && (line.charAt(start - 1) == '?' || line.charAt(start - 1) == '&'))) {
+                    sanitized.append(name).append("=<redacted>");
+                } else {
+                    sanitized.append(line, start, valueEnd);
+                }
+                start = valueEnd;
+            }
+        }
+        return sanitized.length() > 8192 ? sanitized.substring(0, 8192) : sanitized.toString();
     }
 
     public static void writeMessage(String message) {
@@ -129,6 +154,6 @@ public class TowerLogger implements Serializable {
     }
 
     private static void log(Level level, String message) {
-        LOGGER.log(level, "{0}{1}", new Object[] {PREFIX, message});
+        LOGGER.log(level, "{0}{1}", new Object[] {PREFIX, sanitizeMessage(message)});
     }
 }

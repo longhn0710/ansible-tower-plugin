@@ -152,7 +152,7 @@ public class TowerInstallation extends AbstractDescribableImpl<TowerInstallation
                 @QueryParameter("enableDebugging") final boolean enableDebugging
         ) {
             // Also, validate that we are an Administrator
-            Jenkins.getInstance().checkPermission(Jenkins.ADMINISTER);
+            Jenkins.get().checkPermission(Jenkins.ADMINISTER);
             TowerLogger.writeMessage("Testing Tower connection: url=" + towerURL
                 + ", debugging=" + enableDebugging);
             TowerConnector testConnector = TowerInstallation.getTowerConnectorStatic(towerURL, towerCredentialsId, false, enableDebugging, null, towerApiBasePath);
@@ -168,7 +168,7 @@ public class TowerInstallation extends AbstractDescribableImpl<TowerInstallation
         @POST
         public ListBoxModel doFillTowerCredentialsIdItems(@AncestorInPath Project project) {
             // Also, validate that we are an Administrator
-            Jenkins.getInstance().checkPermission(Jenkins.ADMINISTER);
+            Jenkins.get().checkPermission(Jenkins.ADMINISTER);
             return new StandardListBoxModel().withEmptySelection().withMatching(
                     instanceOf(UsernamePasswordCredentials.class),
                     CredentialsProvider.lookupCredentials(StandardUsernameCredentials.class, project)

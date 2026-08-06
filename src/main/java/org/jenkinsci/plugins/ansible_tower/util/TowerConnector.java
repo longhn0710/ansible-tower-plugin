@@ -230,6 +230,12 @@ public class TowerConnector implements Serializable {
         URI myURI;
         try {
             myURI = new URI(url+buildEndpoint(endpoint));
+            URI configuredURI = new URI(url);
+            if(!configuredURI.getScheme().equalsIgnoreCase(myURI.getScheme())
+                || !configuredURI.getHost().equalsIgnoreCase(myURI.getHost())
+                || configuredURI.getPort() != myURI.getPort()) {
+                throw new AnsibleTowerException("Tower endpoint changes the configured origin");
+            }
         } catch(Exception e) {
             throw new AnsibleTowerException("URL issue: "+ e.getMessage());
         }

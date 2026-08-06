@@ -76,7 +76,7 @@ public class AnsibleTowerRunner {
             return fail(logger, "Ansible Tower server " + towerServer + " does not exist in Jenkins configuration");
         }
 
-        if (towerCredentialsId != null && !towerCredentialsId.equals("")) {
+        if (towerCredentialsId != null && !towerCredentialsId.isEmpty()) {
             towerConfigToRunOn.setTowerCredentialsId(towerCredentialsId);
         }
 
@@ -94,28 +94,28 @@ public class AnsibleTowerRunner {
         }
 
         // If they came in empty then set them to null so that we don't pass a nothing through
-        if (jobTemplate != null && jobTemplate.equals("")) {
+        if (jobTemplate != null && jobTemplate.isEmpty()) {
             jobTemplate = null;
         }
-        if (extraVars != null && extraVars.equals("")) {
+        if (extraVars != null && extraVars.isEmpty()) {
             extraVars = null;
         }
-        if (limit != null && limit.equals("")) {
+        if (limit != null && limit.isEmpty()) {
             limit = null;
         }
-        if (jobTags != null && jobTags.equals("")) {
+        if (jobTags != null && jobTags.isEmpty()) {
             jobTags = null;
         }
-        if (skipJobTags != null && skipJobTags.equals("")) {
+        if (skipJobTags != null && skipJobTags.isEmpty()) {
             skipJobTags = null;
         }
-        if (inventory != null && inventory.equals("")) {
+        if (inventory != null && inventory.isEmpty()) {
             inventory = null;
         }
-        if (credential != null && credential.equals("")) {
+        if (credential != null && credential.isEmpty()) {
             credential = null;
         }
-        if (scmBranch != null && scmBranch.equals("")) {
+        if (scmBranch != null && scmBranch.isEmpty()) {
             scmBranch = null;
         }
 
@@ -286,7 +286,7 @@ public class AnsibleTowerRunner {
             towerResults.put(entrySet.getKey(), entrySet.getValue());
         }
         if (envVars.size() != 0) {
-            Plugin envInjectPlugin = Jenkins.getInstance() != null ? Jenkins.getInstance().getPlugin("envinject") : null;
+            Plugin envInjectPlugin = Jenkins.get() != null ? Jenkins.get().getPlugin("envinject") : null;
             if (envInjectPlugin != null) {
                 EnvInjectActionSetter envInjectActionSetter = new EnvInjectActionSetter(ws);
                 try {
@@ -367,7 +367,7 @@ public class AnsibleTowerRunner {
         }
 
         // Apply credential override if provided
-        if (towerCredentialsId != null && !towerCredentialsId.equals("")) {
+        if (towerCredentialsId != null && !towerCredentialsId.isEmpty()) {
             towerConfigToRunOn.setTowerCredentialsId(towerCredentialsId);
         }
 
@@ -523,7 +523,7 @@ public class AnsibleTowerRunner {
         }
 
         // Apply credential override if provided
-        if (towerCredentialsId != null && !towerCredentialsId.equals("")) {
+        if (towerCredentialsId != null && !towerCredentialsId.isEmpty()) {
             towerConfigToRunOn.setTowerCredentialsId(towerCredentialsId);
         }
 
