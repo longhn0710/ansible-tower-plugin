@@ -157,8 +157,8 @@ public final class JobPollingCoordinator {
     }
 
     private String importFinalLogs(int previousFailures) throws InterruptedException {
-        final int maxAttempts = FINAL_LOG_RETRY_DELAYS_MS.length + 1;
-        for(int attempt = 0; attempt < maxAttempts; attempt++) {
+        int attempt = 0;
+        while(true) {
             try {
                 printEvents(job.pollLogs());
                 if(previousFailures + attempt > 0) {
@@ -176,13 +176,13 @@ public final class JobPollingCoordinator {
                 retry("final job events", transientFailure, attempt + 1,
                     FINAL_LOG_RETRY_DELAYS_MS.length, delay);
                 clock.sleep(delay);
+                attempt++;
             } catch(AnsibleTowerException permanentFailure) {
                 warn("AAP job completed, but final event import is incomplete: "
                     + permanentFailure.getMessage());
                 return LOG_IMPORT_PARTIAL;
             }
         }
-        return LOG_IMPORT_PARTIAL;
     }
 
     private void printEvents(Vector<String> events) {
