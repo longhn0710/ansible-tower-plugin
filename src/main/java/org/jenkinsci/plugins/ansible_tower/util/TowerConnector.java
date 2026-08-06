@@ -77,11 +77,11 @@ public class TowerConnector implements Serializable {
 
     public TowerConnector(String url, String username, String password) { this(url, username, password, null, false, false); }
 
-    public TowerConnector(String url, String username, String password, String oauthToken, Boolean trustAllCerts, Boolean debug) {
+    public TowerConnector(String url, String username, String password, String oauthToken, Boolean ignoredTrustAllCerts, Boolean debug) {
         this(url, username, password, oauthToken, trustAllCerts, debug, API_BASE_PATH_LEGACY);
     }
 
-    public TowerConnector(String url, String username, String password, String oauthToken, Boolean trustAllCerts, Boolean debug, String apiBasePath) {
+    public TowerConnector(String url, String username, String password, String oauthToken, Boolean ignoredTrustAllCerts, Boolean debug, String apiBasePath) {
         this.url = normalizeBaseURL(url);
         this.apiBasePath = normalizeApiBasePath(apiBasePath);
         this.username = username;
@@ -101,7 +101,7 @@ public class TowerConnector implements Serializable {
      * @deprecated Certificate validation is always enforced.
      */
     @Deprecated
-    public void setTrustAllCerts(boolean trustAllCerts) {
+    public void setTrustAllCerts(boolean ignoredTrustAllCerts) {
         // Retained for binary compatibility with callers compiled against older releases.
     }
     public void setDebug(boolean debug) {

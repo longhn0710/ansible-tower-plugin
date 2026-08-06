@@ -90,8 +90,7 @@ public class AnsibleTowerProjectSyncFreestyle extends Builder {
 		// here we just pass a map as we don't case for non pipeline jobs
 		boolean runResult = runner.projectSync(
 				listener.getLogger(), this.getTowerServer(), this.getTowerCredentialsId(), this.project,
-				this.verbose, this.importTowerLogs, this.getRemoveColor(), envVars,
-				build.getWorkspace(), build, new Properties(), false
+				this.verbose, this.importTowerLogs, this.getRemoveColor(), envVars, false
 		);
 		if(runResult) {
 			build.setResult(Result.SUCCESS);

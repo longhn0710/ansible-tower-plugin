@@ -356,7 +356,7 @@ public class AnsibleTowerRunner {
 
     public boolean projectSync(PrintStream logger, String towerServer, String towerCredentialsId, String projectName,
                                boolean verbose, boolean importTowerLogs, boolean removeColor, EnvVars envVars,
-                               FilePath ws, Run<?, ?> run, Properties towerResults, boolean async) {
+                               boolean async) {
 
         milestone(logger, "Starting project sync: server=" + towerServer + ", project=" + projectName);
         // Get our Tower connector
@@ -512,7 +512,7 @@ public class AnsibleTowerRunner {
                                    String towerServer, String towerCredentialsId,
                                    String projectName, String revision,
                                    boolean verbose,
-                                   EnvVars envVars, FilePath ws, Run<?, ?> run, Properties towerResults) {
+                                   EnvVars envVars) {
 
         milestone(logger, "Starting project revision: server=" + towerServer + ", project=" + projectName);
         // Get our Tower connector
